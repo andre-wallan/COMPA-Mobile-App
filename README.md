@@ -1,71 +1,98 @@
-# COMPA Mobile
+# COMPA — Your Learning Partner
 
-COMPA is a cross-platform student learning app built with Expo, React Native, Expo Router, and Supabase. It complements the COMPA web prototype with a mobile-first experience and access to phone features.
+## Overview
+
+COMPA is a mobile-first student learning app built with Expo, React Native, TypeScript, Expo Router, and Supabase. It complements the COMPA web prototype with a cross-platform experience for Android, iOS, and web.
+
+Students can explore learning paths by education level, practice quizzes, browse a digital library, and sign in to their account. The Library also lets students use their phone camera to capture a study note for an on-screen preview. The photo is not uploaded or saved to the account.
+
+The project demonstrates file-based navigation, reusable React Native components, form handling, authentication, and permission-gated access to a device feature.
+
+**Software demo video:** https://youtu.be/XZrY4VtbfAQ
+
+
+## Development Environment
+
+- **Visual Studio Code** — code editor
+- **Node.js 20+ and npm** — JavaScript runtime and package manager
+- **Expo SDK 58** — cross-platform app development
+- **React Native 0.88 and React 19** — mobile UI framework and library
+- **TypeScript** — application language with strict type checking
+- **Expo Router** — file-based navigation
+- **Supabase** — authentication and backend services
+- **Android Studio or Expo Go** — run on Android emulator or a physical device
+- **Xcode on macOS** — required to run an iOS Simulator
 
 ## Features
 
-- Learning paths for different education levels
-- Quizzes with immediate feedback
-- A curated digital library
-- Supabase email sign-in, account creation, and password reset
-- Camera capture of study notes for an on-screen preview; photos are not uploaded or saved to an account
+- **Learning paths** — explore subjects organized by education level
+- **Interactive quizzes** — answer questions and get immediate feedback
+- **Digital library** — browse curated learning resources
+- **Account access** — sign up, sign in, and reset a password with Supabase
+- **Study-note camera capture** — take a photo and preview it while studying; camera permission is requested only when the feature is used
+- **Five-tab navigation** — move between Home, Learn, Quiz, Library, and Profile
 
-## Demo video
+---
 
-(https://youtu.be/XZrY4VtbfAQ)
+## Useful Websites
 
-## Prerequisites
+- [Expo Documentation](https://docs.expo.dev/versions/v58.0.0/) — Expo SDK guides and API reference
+- [Expo Router Documentation](https://docs.expo.dev/router/introduction/) — file-based app navigation
+- [React Native Documentation](https://reactnative.dev/docs/getting-started) — React Native components and APIs
+- [React Documentation](https://react.dev/learn) — React concepts and tutorials
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/) — language and compiler reference
+- [Supabase Documentation](https://supabase.com/docs) — authentication and database guides
 
-- Node.js 20 or newer and npm
-- Android Studio with an emulator, or Expo Go on a physical Android or iOS device
-- A Supabase project for account features
 
-## Setup
+## Future Work
 
-From the repository root, install the mobile app dependencies and create its local environment file:
+- Expand the quiz question bank and library resources
+- Persist study progress and study plans across sessions
+- Add automated tests for key learning and account flows
+- Explore an opt-in way to save study-note photos for later review
 
-```powershell
-cd mobile
-npm install
-Copy-Item .env.example .env
-```
+## How to Run
 
-Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in `mobile\.env`. Never put a Supabase service-role key in the mobile app.
+1. Install Node.js 20 or newer and npm.
+2. From the repository root, enter the mobile app directory:
 
-To configure the database, run `mobile\supabase\schema.sql` in the Supabase SQL editor.
+   ```powershell
+   cd mobile
+   ```
 
-## Run the app
+3. Install dependencies:
 
-From the `mobile` directory:
+   ```powershell
+   npm install
+   ```
 
-```powershell
-npm start
-```
+4. To enable Supabase account features, copy the example environment file and add your project URL and anon key:
 
-Then scan the Expo QR code with Expo Go, or use one of the platform commands:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-```powershell
-npm run android
-npm run ios
-npm run web
-```
+   Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in `.env`. Never put a Supabase service-role key in the mobile app. To configure the database, run `supabase\schema.sql` in the Supabase SQL editor.
 
-For a physical device, keep it and the development computer on the same network. Camera access is requested only when you tap **Take a photo** in the Library.
+5. Start the development server:
 
-## Project structure
+   ```powershell
+   npm start
+   ```
 
-- `mobile/app/` — Expo Router screens and tab navigation
-- `mobile/src/components/` — shared UI components
-- `mobile/src/data/` — learning content
-- `mobile/src/lib/` — Supabase client
-- `mobile/src/providers/` — authentication state
-- `mobile/supabase/` — database schema and migrations
+6. Scan the Expo QR code with Expo Go, or run a target directly:
 
-Expo Router handles navigation. Supabase provides authentication and backend data; AsyncStorage persists the sign-in session. Keep React Native screens platform-compatible, and share data models or API contracts with the web prototype rather than importing Next.js server components or browser-only modules.
+   ```powershell
+   npm run android
+   npm run ios
+   npm run web
+   ```
 
-## Validation
+   For a physical phone, keep it and the development computer on the same network. The iOS Simulator command requires macOS and Xcode.
 
-Run these commands from `mobile`:
+### Validation
+
+Run these commands from the `mobile` directory:
 
 ```powershell
 npx tsc --noEmit
