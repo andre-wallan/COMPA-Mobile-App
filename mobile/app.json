@@ -26,7 +26,14 @@
       "expo-router",
       "expo-status-bar",
       "expo-secure-store",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow COMPA to take photos of your study notes.",
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }

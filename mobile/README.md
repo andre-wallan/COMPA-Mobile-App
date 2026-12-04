@@ -9,6 +9,7 @@ COMPA is an Expo/React Native student companion app that complements the existin
 - AsyncStorage persists the Supabase session.
 - `src/data/content.ts` provides the initial reusable content until the shared backend is populated.
 - Row Level Security protects profiles, quiz attempts, bookmarks, and study tasks.
+- The Library can capture a study-note photo for an on-screen preview; photos are not uploaded or saved to the account.
 
 ## Setup
 

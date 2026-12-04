@@ -9,6 +9,7 @@ COMPA is a cross-platform student learning app built with Expo, React Native, Ex
 - A curated digital library
 - Supabase sign-in and account creation
 - Password reset by email
+- Camera capture of study notes for an on-screen preview (not uploaded or saved to the account)
 
 ## Prerequisites
 
